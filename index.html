@@ -1,1540 +1,527 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ALL INDIA SMART HUB</title>
-
-<style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  font-family:Arial, sans-serif;
-  scroll-behavior:smooth;
-}
-
-body{
-  background:#080611;
-  color:#fff;
-}
-
-header{
-  position:sticky;
-  top:0;
-  z-index:1000;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
-  padding:17px 6%;
-  background:rgba(12,8,25,.96);
-  border-bottom:1px solid #713cff;
-  backdrop-filter:blur(12px);
-}
-
-.logo{
-  font-size:21px;
-  font-weight:900;
-  letter-spacing:1px;
-  color:#d3a5ff;
-  text-shadow:0 0 15px #a34cff;
-}
-
-nav{
-  display:flex;
-  flex-wrap:wrap;
-  gap:20px;
-}
-
-nav a{
-  color:#eee;
-  text-decoration:none;
-  font-size:14px;
-  transition:.3s;
-}
-
-nav a:hover{
-  color:#c58cff;
-}
-
-.hero{
-  min-height:520px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:80px 20px;
-  background:
-    radial-gradient(ellipse at top,#49216f 0%,transparent 60%),
-    linear-gradient(135deg,#10091e,#080611);
-}
-
-.hero-content{
-  max-width:850px;
-}
-
-.hero-tag{
-  display:inline-block;
-  padding:9px 17px;
-  border:1px solid #a65cff;
-  border-radius:30px;
-  color:#d5aaff;
-  font-size:13px;
-  margin-bottom:25px;
-}
-
-.hero h1{
-  font-size:clamp(34px,6vw,62px);
-  line-height:1.15;
-  margin-bottom:22px;
-  background:linear-gradient(90deg,#fff,#bd80ff,#e6caff);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
-
-.hero p{
-  max-width:650px;
-  margin:auto;
-  color:#c9c1d8;
-  font-size:16px;
-  line-height:1.8;
-}
-
-.main-btn{
-  display:inline-block;
-  margin-top:28px;
-  padding:15px 30px;
-  border:0;
-  border-radius:10px;
-  background:linear-gradient(100deg,#742bff,#b34cff);
-  color:white;
-  font-weight:bold;
-  text-decoration:none;
-  cursor:pointer;
-  box-shadow:0 0 22px #843cff66;
-  transition:.3s;
-}
-
-.main-btn:hover{
-  transform:translateY(-3px);
-  box-shadow:0 0 30px #a34cff99;
-}
-
-section{
-  padding:70px 6%;
-}
-
-.section-heading{
-  text-align:center;
-  margin-bottom:40px;
-}
-
-.section-heading h2{
-  font-size:32px;
-  color:#d6b5ff;
-  margin-bottom:12px;
-}
-
-.section-heading p{
-  color:#aaa0bd;
-  line-height:1.7;
-}
-
-.plans-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:22px;
-  max-width:1250px;
-  margin:auto;
-}
-
-.plan-card{
-  position:relative;
-  padding:28px 20px;
-  text-align:center;
-  background:linear-gradient(145deg,#1b122b,#100c1b);
-  border:1px solid #57328d;
-  border-radius:17px;
-  transition:.3s;
-  overflow:hidden;
-}
-
-.plan-card:hover{
-  transform:translateY(-7px);
-  border-color:#b16aff;
-  box-shadow:0 0 25px #813aff33;
-}
-
-.plan-card.popular{
-  border:2px solid #a24dff;
-  box-shadow:0 0 22px #8d38ff33;
-}
-
-.popular-label{
-  display:inline-block;
-  padding:6px 13px;
-  margin-bottom:14px;
-  border-radius:20px;
-  background:#6925b8;
-  color:white;
-  font-size:11px;
-  font-weight:bold;
-}
-
-.plan-card h3{
-  color:#d9b9ff;
-  font-size:23px;
-  margin-bottom:15px;
-}
-
-.plan-price{
-  font-size:37px;
-  font-weight:900;
-  color:white;
-  margin:15px 0;
-}
-
-.plan-price small{
-  font-size:15px;
-  color:#b9a8ce;
-}
-
-.plan-info{
-  color:#c7bdd5;
-  line-height:2;
-  font-size:14px;
-}
-
-.plan-button{
-  width:100%;
-  padding:13px;
-  margin-top:22px;
-  border:0;
-  border-radius:9px;
-  background:linear-gradient(100deg,#742bff,#b34cff);
-  color:white;
-  font-size:14px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.plan-button:hover{
-  opacity:.85;
-}
-
-.builder-intro{
-  max-width:850px;
-  margin:auto;
-  padding:35px 25px;
-  text-align:center;
-  background:linear-gradient(145deg,#1d1230,#100b1b);
-  border:1px solid #7542ad;
-  border-radius:18px;
-  box-shadow:0 0 25px #5c24a522;
-}
-
-.builder-intro h3{
-  color:#d8baff;
-  font-size:26px;
-  margin-bottom:15px;
-}
-
-.builder-intro p{
-  color:#c9c2d8;
-  line-height:1.8;
-}
-
-.features-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:20px;
-  max-width:1150px;
-  margin:auto;
-}
-
-.feature-card{
-  padding:28px 20px;
-  text-align:center;
-  background:#151020;
-  border:1px solid #392456;
-  border-radius:14px;
-  transition:.3s;
-}
-
-.feature-card:hover{
-  border-color:#a35aff;
-  transform:translateY(-5px);
-}
-
-.feature-icon{
-  font-size:35px;
-  margin-bottom:15px;
-}
-
-.feature-card h3{
-  color:#d1aaff;
-  margin-bottom:12px;
-}
-
-.feature-card p{
-  color:#bdb3cc;
-  line-height:1.7;
-  font-size:14px;
-}
-
-footer{
-  padding:35px 15px;
-  text-align:center;
-  background:#100b20;
-  border-top:1px solid #57328d;
-}
-
-footer h3{
-  color:#d3a5ff;
-  margin-bottom:12px;
-}
-
-footer p{
-  color:#aaa0bd;
-  line-height:1.8;
-  font-size:13px;
-}
-
-#planMessage{
-  text-align:center;
-  color:#d6b5ff;
-  margin-top:20px;
-  min-height:24px;
-}
-
-@media(max-width:650px){
-  header{
-    justify-content:center;
-    text-align:center;
-  }
-
-  nav{
-    justify-content:center;
-    gap:13px;
-  }
-
-  nav a{
-    font-size:13px;
-  }
-
-  section{
-    padding:50px 5%;
-  }
-
-  .hero{
-    min-height:450px;
-  }
-
-  .section-heading h2{
-    font-size:27px;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<!-- HEADER -->
-
-<header>
-  <div class="logo">ALL INDIA SMART HUB</div>
-
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#plans">Plans</a>
-    <a href="#ai">AI Builder</a>
-    <a href="#features">Features</a>
-  </nav>
-</header>
-
-<!-- HOME PAGE -->
-
-<section class="hero" id="home">
-  <div class="hero-content">
-
-    <span class="hero-tag">
-      YOUR DIGITAL FUTURE STARTS HERE
-    </span>
-
-    <h1>Build Your Dream Website With AI</h1>
-
-    <p>
-      Create professional websites easily with
-      ALL INDIA SMART HUB. Describe your idea,
-      build your website and take your business online.
-    </p>
-
-    <a href="#plans" class="main-btn">
-      Explore Our Plans
-    </a>
-
-  </div>
-</section>
-
-<!-- PLANS -->
-
-<section id="plans">
-
-  <div class="section-heading">
-    <h2>Choose Your Plan</h2>
-    <p>Select a plan and start creating your website.</p>
-  </div>
-
-  <div class="plans-grid">
-
-    <div class="plan-card">
-      <h3>Starter</h3>
-      <div class="plan-price">₹99</div>
-      <div class="plan-info">
-        Plan Access: 1 Day<br>
-        Website Builder<br>
-        Basic Features
-      </div>
-      <button class="plan-button"
-        onclick="selectPlan('Starter',99,1)">
-        Unlock Plan
-      </button>
-    </div>
-
-    <div class="plan-card">
-      <h3>Weekly</h3>
-      <div class="plan-price">₹199</div>
-      <div class="plan-info">
-        Plan Access: 1 Day<br>
-        Website Builder<br>
-        Standard Features
-      </div>
-      <button class="plan-button"
-        onclick="selectPlan('Weekly',199,1)">
-        Unlock Plan
-      </button>
-    </div>
-
-    <div class="plan-card">
-      <h3>Plus</h3>
-      <div class="plan-price">₹299</div>
-      <div class="plan-info">
-        Plan Access: 1 Day<br>
-        Advanced Builder<br>
-        Extra Features
-      </div>
-      <button class="plan-button"
-        onclick="selectPlan('Plus',299,1)">
-        Unlock Plan
-      </button>
-    </div>
-
-    <div class="plan-card popular">
-      <span class="popular-label">POPULAR PLAN</span>
-      <h3>Premium</h3>
-      <div class="plan-price">₹399</div>
-      <div class="plan-info">
-        Plan Access: 5 Days<br>
-        Premium Builder<br>
-        Premium Features
-      </div>
-      <button class="plan-button"
-        onclick="selectPlan('Premium',399,5)">
-        Unlock Plan
-      </button>
-    </div>
-
-    <div class="plan-card">
-      <h3>Ultimate</h3>
-      <div class="plan-price">₹499</div>
-      <div class="plan-info">
-        Plan Access: 5 Days<br>
-        Ultimate Builder<br>
-        Advanced Features
-      </div>
-      <button class="plan-button"
-        onclick="selectPlan('Ultimate',499,5)">
-        Unlock Plan
-      </button>
-    </div>
-
-  </div>
-
-  <p id="planMessage"></p>
-
-</section>
-
-<!-- AI BUILDER INTRO -->
-
-<section id="ai">
-
-  <div class="section-heading">
-    <h2>AI Website Builder</h2>
-    <p>Turn your imagination into a website.</p>
-  </div>
-
-  <div class="builder-intro">
-
-    <h3>Create Your Website With AI</h3>
-
-    <p>
-      Describe your website idea and let our AI Builder
-      help create your website. Preview, edit and download
-      your website in one place.
-    </p>
-
-    <a href="#ai-builder" class="main-btn">
-      Open AI Builder
-    </a>
-
-  </div>
-
-</section>
-
-<!-- FEATURES -->
-
-<section id="features">
-
-  <div class="section-heading">
-    <h2>Why Choose Us?</h2>
-    <p>Everything you need to start your digital journey.</p>
-  </div>
-
-  <div class="features-grid">
-
-    <div class="feature-card">
-      <div class="feature-icon">🤖</div>
-      <h3>AI Website Builder</h3>
-      <p>Create websites using your own ideas.</p>
-    </div>
-
-    <div class="feature-card">
-      <div class="feature-icon">📱</div>
-      <h3>Mobile Friendly</h3>
-      <p>Designed to work on mobile and desktop.</p>
-    </div>
-
-    <div class="feature-card">
-      <div class="feature-icon">⚡</div>
-      <h3>Easy to Use</h3>
-      <p>A simple website-building experience.</p>
-    </div>
-
-    <div class="feature-card">
-      <div class="feature-icon">💻</div>
-      <h3>Code Editor</h3>
-      <p>View and edit your website code.</p>
-    </div>
-
-    <div class="feature-card">
-      <div class="feature-icon">🌐</div>
-      <h3>Website Creation</h3>
-      <p>Build your own online presence.</p>
-    </div>
-
-    <div class="feature-card">
-      <div class="feature-icon">📥</div>
-      <h3>Website Download</h3>
-      <p>Download your website files.</p>
-    </div>
-
-  </div>
-
-</section>
-
-<!-- FOOTER -->
-
-<footer>
-  <h3>ALL INDIA SMART HUB</h3>
-  <p>Build Your Digital Future</p>
-  <p>© 2026 ALL INDIA SMART HUB. All Rights Reserved.</p>
-</footer>
-
-<!-- PART 1 JAVASCRIPT -->
-
-<script>
-
-window.selectedSmartPlan = null;
-
-function selectPlan(name,amount,days){
-
-  window.selectedSmartPlan = {
-    name:name,
-    amount:amount,
-    days:days
-  };
-
-  document.getElementById("planMessage").textContent =
-    name + " Plan Selected - ₹" + amount +
-    " | Access: " + days + " Day(s).";
-
-  // Payment section will be connected in Part 3.
-  // No payment is collected in this Part.
-
-  const paymentSection = document.getElementById("payment");
-
-  if(paymentSection){
-    document.getElementById("orderPlan").value =
-      String(amount);
-
-    paymentSection.scrollIntoView({
-      behavior:"smooth"
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, apikey, x-client-info, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+
+const plans: Record<string, { amount: number; days: number }> = {
+  Premium: { amount: 399, days: 2 },
+  Ultimate: { amount: 499, days: 5 },
+};
+
+Deno.serve(async (req) => {
+  const reply = (data: unknown, status = 200) =>
+    new Response(JSON.stringify(data), {
+      status,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
-  }
-  
-<!-- ============================= -->
-<!-- ALL INDIA SMART HUB - PART 2 -->
-<!-- ADVANCED AI WEBSITE BUILDER -->
-<!-- ============================= -->
 
-<style>
-.ai-builder-section{
-  padding:65px 6%;
-  background:#0b0814;
-}
+  if (req.method === "OPTIONS")
+    return new Response("ok", { headers: corsHeaders });
 
-.ai-builder-container{
-  max-width:1150px;
-  margin:auto;
-  padding:25px;
-  background:linear-gradient(145deg,#1b122b,#100b1b);
-  border:1px solid #7542ad;
-  border-radius:18px;
-  box-shadow:0 0 25px #6925b833;
-}
+  if (req.method !== "POST")
+    return reply({ error: "POST method required" }, 405);
 
-.ai-builder-heading{
-  text-align:center;
-  margin-bottom:30px;
-}
+  try {
+    const url = Deno.env.get("SUPABASE_URL");
+    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 
-.ai-builder-heading h2{
-  font-size:30px;
-  color:#d6b5ff;
-  margin-bottom:12px;
-}
+    if (!url || !serviceKey)
+      return reply({ error: "Supabase configuration missing" }, 500);
 
-.ai-builder-heading p{
-  color:#c9c2d8;
-  line-height:1.7;
-}
-
-.ai-field{
-  margin-bottom:20px;
-}
-
-.ai-field label{
-  display:block;
-  color:#d6b5ff;
-  margin-bottom:9px;
-  font-weight:bold;
-}
-
-.ai-field input,
-.ai-field textarea{
-  width:100%;
-  padding:14px;
-  background:#090711;
-  color:white;
-  border:1px solid #68419b;
-  border-radius:9px;
-  outline:none;
-  font-size:15px;
-}
-
-.ai-field textarea{
-  min-height:125px;
-  resize:vertical;
-  line-height:1.6;
-}
-
-.ai-field input:focus,
-.ai-field textarea:focus{
-  border-color:#b16aff;
-  box-shadow:0 0 12px #813aff44;
-}
-
-.ai-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  margin:20px 0;
-}
-
-.ai-actions button{
-  padding:13px 19px;
-  border:0;
-  border-radius:9px;
-  background:linear-gradient(100deg,#742bff,#b34cff);
-  color:white;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.ai-actions button:hover{
-  opacity:.85;
-}
-
-.ai-status{
-  min-height:25px;
-  color:#d6b5ff;
-  line-height:1.6;
-  margin:15px 0;
-}
-
-.ai-editor-title{
-  color:#d6b5ff;
-  margin:25px 0 12px;
-}
-
-.ai-editor{
-  width:100%;
-  min-height:300px;
-  padding:16px;
-  resize:vertical;
-  background:#07050d;
-  color:#d8c2ff;
-  border:1px solid #68419b;
-  border-radius:10px;
-  font-family:monospace;
-  font-size:13px;
-  line-height:1.6;
-  white-space:pre;
-}
-
-.ai-preview{
-  width:100%;
-  height:480px;
-  background:white;
-  border:2px solid #7542ad;
-  border-radius:10px;
-  margin-top:15px;
-}
-
-.ai-note{
-  margin-top:20px;
-  padding:14px;
-  border-radius:9px;
-  background:#241632;
-  color:#d2c1e8;
-  font-size:13px;
-  line-height:1.7;
-}
-
-@media(max-width:600px){
-  .ai-builder-container{
-    padding:17px;
-  }
-
-  .ai-actions button{
-    flex:1 1 100%;
-  }
-
-  .ai-preview{
-    height:400px;
-  }
-}
-</style>
-
-<section class="ai-builder-section" id="ai-builder">
-
-  <div class="ai-builder-container">
-
-    <div class="ai-builder-heading">
-      <h2>AI Website Builder</h2>
-      <p>
-        Describe your idea and create your own website.
-        Build, edit, preview and download.
-      </p>
-    </div>
-
-    <div class="ai-field">
-      <label for="smartWebsiteName">
-        Website Name
-      </label>
-
-      <input
-        type="text"
-        id="smartWebsiteName"
-        placeholder="Enter your website name"
-      >
-    </div>
-
-    <div class="ai-field">
-      <label for="smartWebsiteIdea">
-        Describe Your Website
-      </label>
-
-      <textarea
-        id="smartWebsiteIdea"
-        placeholder="Example: Create a modern online shopping website with products, prices and contact section..."
-      ></textarea>
-    </div>
-
-    <div class="ai-actions">
-
-      <button type="button" onclick="smartGenerateWebsite()">
-        ✨ Generate Website
-      </button>
-
-      <button type="button" onclick="smartPreviewWebsite()">
-        👁 Live Preview
-      </button>
-
-      <button type="button" onclick="smartCopyWebsiteCode()">
-        📋 Copy Code
-      </button>
-
-      <button type="button" onclick="smartDownloadWebsite()">
-        📥 Download Website
-      </button>
-
-    </div>
-
-    <p class="ai-status" id="smartAIStatus">
-      Enter your website details to get started.
-    </p>
-
-    <h3 class="ai-editor-title">
-      Website Code Editor
-    </h3>
-
-    <textarea
-      class="ai-editor"
-      id="smartGeneratedCode"
-      spellcheck="false"
-      placeholder="Your generated website code will appear here..."
-    ></textarea>
-
-    <h3 class="ai-editor-title">
-      Live Website Preview
-    </h3>
-
-    <iframe
-      class="ai-preview"
-      id="smartWebsitePreview"
-      title="AI Website Preview"
-      sandbox="allow-scripts"
-    ></iframe>
-
-    <div class="ai-note">
-      <strong>Important:</strong>
-      આ Part માં Builder Interface, sample website generation,
-      code editing, preview અને download કાર્ય કરશે.
-      સાચું AI generation ચાલુ કરવા માટે Part 4 માં સુરક્ષિત
-      Backend અને AI API જોડવાનું રહેશે.
-    </div>
-
-  </div>
-
-</section>
-
-<script>
-(function(){
-
-  const nameInput =
-    document.getElementById("smartWebsiteName");
-
-  const ideaInput =
-    document.getElementById("smartWebsiteIdea");
-
-  const codeEditor =
-    document.getElementById("smartGeneratedCode");
-
-  const preview =
-    document.getElementById("smartWebsitePreview");
-
-  const status =
-    document.getElementById("smartAIStatus");
-
-  function escapeHTML(value){
-    return value.replace(/[&<>"']/g,function(ch){
-      return {
-        "&":"&amp;",
-        "<":"&lt;",
-        ">":"&gt;",
-        '"':"&quot;",
-        "'":"&#39;"
-      }[ch];
+    const db = createClient(url, serviceKey, {
+      auth: { autoRefreshToken: false, persistSession: false },
     });
-  }
 
-  window.smartGenerateWebsite = function(){
-
-    const name = nameInput.value.trim();
-    const idea = ideaInput.value.trim();
-
-    if(!name || !idea){
-      status.textContent =
-        "Please enter Website Name and Description.";
-      return;
-    }
-
-    const safeName = escapeHTML(name);
-    const safeIdea = escapeHTML(idea);
-
-    const generated = `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${safeName}</title>
-<style>
-*{
-  box-sizing:border-box;
-}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f4f0ff;
-  color:#21152f;
-}
-header{
-  background:linear-gradient(120deg,#5521a0,#9c48e8);
-  color:white;
-  padding:55px 20px;
-  text-align:center;
-}
-main{
-  max-width:850px;
-  margin:40px auto;
-  padding:25px;
-  text-align:center;
-}
-.card{
-  background:white;
-  padding:30px;
-  border-radius:15px;
-  box-shadow:0 5px 25px #00000012;
-}
-h1{
-  font-size:clamp(28px,5vw,45px);
-}
-p{
-  line-height:1.8;
-}
-footer{
-  text-align:center;
-  padding:20px;
-  background:#21152f;
-  color:white;
-}
-</style>
-</head>
-<body>
-<header>
-<h1>${safeName}</h1>
-<p>Welcome to our website</p>
-</header>
-<main>
-<div class="card">
-<h2>About Us</h2>
-<p>${safeIdea}</p>
-</div>
-</main>
-<footer>
-<p>Created with ALL INDIA SMART HUB</p>
-</footer>
-</body>
-</html>`;
-
-    codeEditor.value = generated;
-
-    preview.srcdoc = generated;
-
-    status.textContent =
-      "Sample website generated successfully. Real AI will be connected through the secure backend.";
-  };
-
-  window.smartPreviewWebsite = function(){
-
-    const code = codeEditor.value;
-
-    if(!code.trim()){
-      status.textContent =
-        "Generate or enter website code first.";
-      return;
-    }
-
-    preview.srcdoc = code;
-
-    status.textContent =
-      "Website preview updated successfully.";
-  };
-
-  window.smartCopyWebsiteCode = async function(){
-
-    const code = codeEditor.value;
-
-    if(!code.trim()){
-      status.textContent =
-        "No website code available to copy.";
-      return;
-    }
-
-    try{
-
-      await navigator.clipboard.writeText(code);
-
-      status.textContent =
-        "Website code copied successfully.";
-
-    }catch(error){
-
-      codeEditor.focus();
-      codeEditor.select();
-
-      status.textContent =
-        "Code selected. Use Copy from your device menu.";
-
-    }
-  };
-
-  window.smartDownloadWebsite = function(){
-
-    const code = codeEditor.value;
-
-    if(!code.trim()){
-      status.textContent =
-        "Generate website code before downloading.";
-      return;
-    }
-
-    const blob = new Blob(
-      [code],
-      {type:"text/html;charset=utf-8"}
-    );
-
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download = "my-website.html";
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    setTimeout(function(){
-      URL.revokeObjectURL(url);
-    },1000);
-
-    status.textContent =
-      "Website download started.";
-  };
-
-})();
-</script>
-
-<!-- END PART 2 -->
-  
-<!-- ================================= -->
-<!-- ALL INDIA SMART HUB - PART 3 -->
-<!-- PAYMENT AND ORDER SYSTEM -->
-<!-- ================================= -->
-
-<style>
-.payment-section{
-  padding:65px 6%;
-  background:#0b0814;
-}
-
-.payment-container{
-  max-width:950px;
-  margin:auto;
-  padding:28px;
-  background:linear-gradient(145deg,#1b122b,#100b1b);
-  border:1px solid #7542ad;
-  border-radius:18px;
-  box-shadow:0 0 25px #6925b833;
-}
-
-.payment-heading{
-  text-align:center;
-  margin-bottom:30px;
-}
-
-.payment-heading h2{
-  color:#d6b5ff;
-  font-size:30px;
-  margin-bottom:12px;
-}
-
-.payment-heading p{
-  color:#c9c2d8;
-  line-height:1.7;
-}
-
-.payment-field{
-  margin-bottom:20px;
-}
-
-.payment-field label{
-  display:block;
-  color:#d6b5ff;
-  font-weight:bold;
-  margin-bottom:9px;
-}
-
-.payment-field input,
-.payment-field select{
-  width:100%;
-  padding:14px;
-  border:1px solid #68419b;
-  border-radius:9px;
-  background:#090711;
-  color:white;
-  outline:none;
-}
-
-.payment-field input:focus,
-.payment-field select:focus{
-  border-color:#b16aff;
-  box-shadow:0 0 12px #813aff44;
-}
-
-.qr-payment-box{
-  text-align:center;
-  padding:25px;
-  margin:25px 0;
-  border:1px dashed #a35aff;
-  border-radius:13px;
-  background:#211632;
-}
-
-.qr-payment-box h3{
-  color:#d6b5ff;
-  margin-bottom:12px;
-}
-
-.qr-payment-box img{
-  width:210px;
-  height:210px;
-  object-fit:contain;
-  background:white;
-  padding:8px;
-  border-radius:10px;
-  display:none;
-  margin:15px auto;
-}
-
-.qr-payment-box p{
-  color:#c9c2d8;
-  line-height:1.7;
-}
-
-.payment-submit{
-  width:100%;
-  padding:15px;
-  border:0;
-  border-radius:9px;
-  background:linear-gradient(100deg,#742bff,#b34cff);
-  color:white;
-  font-weight:bold;
-  font-size:16px;
-  cursor:pointer;
-}
-
-.payment-submit:hover{
-  opacity:.85;
-}
-
-.payment-message{
-  color:#d6b5ff;
-  margin-top:18px;
-  line-height:1.7;
-  overflow-wrap:anywhere;
-}
-
-.order-summary{
-  padding:18px;
-  background:#211632;
-  border-radius:10px;
-  margin:20px 0;
-  color:#d6c5e9;
-  line-height:1.9;
-}
-
-.admin-panel-placeholder{
-  margin-top:40px;
-  padding:22px;
-  border:1px solid #7542ad;
-  border-radius:13px;
-  background:#100b1b;
-}
-
-.admin-panel-placeholder h3{
-  color:#d6b5ff;
-  margin-bottom:12px;
-}
-
-.admin-panel-placeholder p{
-  color:#c9c2d8;
-  line-height:1.7;
-}
-
-@media(max-width:600px){
-  .payment-container{
-    padding:18px;
-  }
-
-  .payment-heading h2{
-    font-size:25px;
-  }
-}
-</style>
-
-<section class="payment-section" id="payment">
-
-  <div class="payment-container">
-
-    <div class="payment-heading">
-      <h2>Complete Your Order</h2>
-      <p>
-        Select your plan, complete the payment and
-        submit your transaction details.
-      </p>
-    </div>
-
-    <div class="payment-field">
-      <label for="orderCustomer">
-        Customer Name
-      </label>
-
-      <input
-        type="text"
-        id="orderCustomer"
-        placeholder="Enter your full name"
-        maxlength="80"
-      >
-    </div>
-
-    <div class="payment-field">
-      <label for="orderEmail">
-        Email Address
-      </label>
-
-      <input
-        type="email"
-        id="orderEmail"
-        placeholder="Enter your email address"
-        maxlength="120"
-      >
-    </div>
-
-    <div class="payment-field">
-      <label for="orderPlan">
-        Select Your Plan
-      </label>
-
-      <select id="orderPlan">
-        <option value="99">Starter - ₹99</option>
-        <option value="199">Weekly - ₹199</option>
-        <option value="299">Plus - ₹299</option>
-        <option value="399">Premium - ₹399</option>
-        <option value="499">Ultimate - ₹499</option>
-      </select>
-    </div>
-
-    <div class="order-summary">
-      <strong>Selected Plan:</strong>
-      <span id="selectedPlanName">Starter</span>
-      <br>
-
-      <strong>Plan Amount:</strong>
-      ₹<span id="selectedPlanAmount">99</span>
-      <br>
-
-      <strong>Plan Access:</strong>
-      <span id="selectedPlanDays">1 Day</span>
-      <br>
-
-      <strong>Hosting Duration:</strong>
-      Will be shown separately according to the hosting option.
-    </div>
-
-    <div class="qr-payment-box">
-
-      <h3>Scan & Pay</h3>
-
-      <img
-        id="smartPaymentQR"
-        src=""
-        alt="Payment QR Code"
-      >
-
-      <p id="qrStatus">
-        Admin Payment QR Code Part 4 માં સુરક્ષિત રીતે
-        સેટ કરવાનું બાકી છે.
-      </p>
-
-    </div>
-
-    <div class="payment-field">
-      <label for="paymentUTR">
-        UTR / Transaction Reference ID
-      </label>
-
-      <input
-        type="text"
-        id="paymentUTR"
-        placeholder="Enter transaction reference"
-        maxlength="100"
-      >
-    </div>
-
-    <div class="payment-field">
-      <label for="paymentScreenshot">
-        Upload Payment Screenshot
-      </label>
-
-      <input
-        type="file"
-        id="paymentScreenshot"
-        accept="image/png,image/jpeg,image/webp"
-      >
-    </div>
-
-    <button
-      type="button"
-      class="payment-submit"
-      id="submitSmartOrderButton"
-      onclick="submitSmartOrder()"
-    >
-      Submit Order
-    </button>
-
-    <p class="payment-message" id="paymentMessage">
-      Your order status will appear here.
-    </p>
-
-    <div class="admin-panel-placeholder">
-
-      <h3>Admin Order Management</h3>
-
-      <p>
-        Admin Panel will display customer orders,
-        payment details, pending status and approval
-        options after secure Backend integration.
-      </p>
-
-      <p>
-        Admin approval will be available only to
-        the authorized Owner account.
-      </p>
-
-      <p>
-        Order Database: Pending Supabase Connection.
-      </p>
-
-    </div>
-
-  </div>
-
-</section>
-
-<script>
-(function(){
-
-  const planSelect =
-    document.getElementById("orderPlan");
-
-  const planName =
-    document.getElementById("selectedPlanName");
-
-  const planAmount =
-    document.getElementById("selectedPlanAmount");
-
-  const planDays =
-    document.getElementById("selectedPlanDays");
-
-  const message =
-    document.getElementById("paymentMessage");
-
-  const submitButton =
-    document.getElementById("submitSmartOrderButton");
-
-  const plans = {
-    "99": {
-      name:"Starter",
-      days:1
-    },
-    "199": {
-      name:"Weekly",
-      days:1
-    },
-    "299": {
-      name:"Plus",
-      days:1
-    },
-    "399": {
-      name:"Premium",
-      days:5
-    },
-    "499": {
-      name:"Ultimate",
-      days:5
-    }
-  };
-
-  function updatePlanSummary(){
-
-    const amount = planSelect.value;
-    const plan = plans[amount];
-
-    if(!plan) return;
-
-    planName.textContent = plan.name;
-    planAmount.textContent = amount;
-    planDays.textContent =
-      plan.days + (plan.days === 1 ? " Day" : " Days");
-  }
-
-  planSelect.addEventListener(
-    "change",
-    updatePlanSummary
-  );
-
-  window.submitSmartOrder = function(){
-
-    const name =
-      document.getElementById("orderCustomer").value.trim();
-
-    const email =
-      document.getElementById("orderEmail").value.trim();
-
-    const amount = planSelect.value;
-
-    const utr =
-      document.getElementById("paymentUTR").value.trim();
-
-    const screenshot =
-      document.getElementById("paymentScreenshot").files[0];
-
-    if(!name || !email || !utr || !screenshot){
-
-      message.textContent =
-        "Please fill all details and upload your payment screenshot.";
-
-      return;
-    }
-
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-
-      message.textContent =
-        "Please enter a valid email address.";
-
-      return;
-    }
-
-    if(!plans[amount]){
-
-      message.textContent =
-        "Please select a valid plan.";
-
-      return;
-    }
-
-    if(!/^[a-zA-Z0-9-]{6,100}$/.test(utr)){
-
-      message.textContent =
-        "Please enter a valid transaction reference ID.";
-
-      return;
-    }
-
-    const allowedTypes = [
-      "image/jpeg",
-      "image/png",
-      "image/webp"
-    ];
-
-    if(!allowedTypes.includes(screenshot.type)){
-
-      message.textContent =
-        "Please upload JPG, PNG or WEBP screenshot.";
-
-      return;
-    }
-
-    if(screenshot.size > 5 * 1024 * 1024){
-
-      message.textContent =
-        "Screenshot must be smaller than 5 MB.";
-
-      return;
-    }
-
-    message.textContent =
-      "Details checked. Secure Backend and Supabase connection are required before this order can be submitted. No payment or order has been recorded yet.";
-
-  };
-
-  updatePlanSummary();
-
-})();
-</script>
-
-<!-- END PART 3 -->
-  
-<!-- =================================== -->
-<!-- ALL INDIA SMART HUB - PART 4 -->
-<!-- FINAL INITIALIZATION -->
-<!-- =================================== -->
-
-<script>
-(function(){
-
-  // Website initialization
-  console.log("ALL INDIA SMART HUB initialized.");
-
-  // Connect selected plan with Payment section
-  const originalSelectPlan = window.selectPlan;
-
-  window.selectPlan = function(name, amount, days){
-
-    if(typeof originalSelectPlan === "function"){
-      originalSelectPlan(name, amount, days);
-    }
-
-    const planSelect = document.getElementById("orderPlan");
-
-    if(planSelect){
-      planSelect.value = String(amount);
-      planSelect.dispatchEvent(
-        new Event("change", {bubbles:true})
+    const body = await req.json();
+    const action = String(body.action || "");
+
+    const requireAdmin = async () => {
+      const auth = req.headers.get("Authorization") || "";
+      if (!auth.startsWith("Bearer "))
+        throw new Error("ADMIN_LOGIN_REQUIRED");
+
+      const { data, error } = await db.auth.getUser(auth.slice(7));
+
+      if (
+        error ||
+        !data.user ||
+        data.user.email?.toLowerCase() !== "rammeet65@gmail.com"
+      ) {
+        throw new Error("ADMIN_ACCESS_DENIED");
+      }
+
+      const { data: admin, error: adminError } = await db
+        .from("admin_users")
+        .select("user_id")
+        .eq("user_id", data.user.id)
+        .maybeSingle();
+
+      if (adminError || !admin)
+        throw new Error("ADMIN_ACCESS_DENIED");
+
+      return data.user;
+    };
+
+    // CUSTOMER PAYMENT SUBMISSION
+    if (action === "submit") {
+      const name = String(body.name || "").trim();
+      const mobile = String(body.mobile || "").replace(/\D/g, "");
+      const utr = String(body.utr || "").trim();
+      const plan = String(body.plan || "");
+      const category = String(body.category || "").trim();
+      const businessName = String(body.business_name || "").trim();
+      const idea = String(body.website_idea || "").trim();
+      const language = ["gu", "hi", "en"].includes(body.language)
+        ? body.language
+        : "gu";
+
+      const screenshot = String(body.screenshot_base64 || "");
+      const mime = String(body.screenshot_mime || "");
+
+      if (
+        !name ||
+        !/^[6-9]\d{9}$/.test(mobile) ||
+        !/^[A-Za-z0-9-]{6,100}$/.test(utr) ||
+        !plans[plan] ||
+        !category ||
+        !businessName ||
+        !idea
+      ) {
+        return reply({ error: "Please check all required details" }, 400);
+      }
+
+      if (
+        !screenshot ||
+        !["image/jpeg", "image/png", "image/webp"].includes(mime)
+      ) {
+        return reply({ error: "Valid payment screenshot is required" }, 400);
+      }
+
+      const raw = screenshot.replace(
+        /^data:image\/(png|jpeg|webp);base64,/,
+        "",
       );
-    }
 
-    const paymentSection =
-      document.getElementById("payment");
+      const bytes = Uint8Array.from(atob(raw), (c) => c.charCodeAt(0));
 
-    if(paymentSection){
-      paymentSection.scrollIntoView({
-        behavior:"smooth"
+      if (bytes.length > 5 * 1024 * 1024)
+        return reply({ error: "Screenshot must be 5 MB or smaller" }, 400);
+
+      const { data: duplicate, error: duplicateError } = await db
+        .from("orders")
+        .select("id")
+        .eq("utr", utr)
+        .maybeSingle();
+
+      if (duplicateError)
+        return reply({ error: "UTR check failed", details: duplicateError.message }, 500);
+
+      if (duplicate)
+        return reply({ error: "This UTR has already been submitted" }, 409);
+
+      // Customer record: no email or Instagram required
+      const { data: customer, error: customerError } = await db
+        .from("customers")
+        .insert({ name, mobile })
+        .select("id")
+        .single();
+
+      if (customerError)
+        return reply({ error: "Customer save failed", details: customerError.message }, 500);
+
+      const accessToken = crypto.randomUUID() + crypto.randomUUID();
+      const orderRef = crypto.randomUUID();
+
+      const ext =
+        mime === "image/png" ? "png" :
+        mime === "image/webp" ? "webp" : "jpg";
+
+      const screenshotPath = `${orderRef}.${ext}`;
+
+      const { error: uploadError } = await db.storage
+        .from("payment-proofs")
+        .upload(screenshotPath, bytes, {
+          contentType: mime,
+          upsert: false,
+        });
+
+      if (uploadError) {
+        await db.from("customers").delete().eq("id", customer.id);
+        return reply({
+          error: "Screenshot upload failed",
+          details: uploadError.message,
+        }, 500);
+      }
+
+      const { data: order, error: orderError } = await db
+        .from("orders")
+        .insert({
+          customer_id: customer.id,
+          plan,
+          amount: plans[plan].amount,
+          utr,
+          status: "pending",
+          mobile,
+          customer_name: name,
+          category,
+          business_name: businessName,
+          website_idea: idea,
+          language,
+          screenshot_path: screenshotPath,
+          access_token: accessToken,
+          build_used: false,
+        })
+        .select("id, plan, amount, status, created_at")
+        .single();
+
+      if (orderError) {
+        await db.storage.from("payment-proofs").remove([screenshotPath]);
+        await db.from("customers").delete().eq("id", customer.id);
+        return reply({
+          error: "Order save failed",
+          details: orderError.message,
+        }, 500);
+      }
+
+      return reply({
+        success: true,
+        order,
+        access_token: accessToken,
+        message: "Payment submitted. Please wait for admin verification.",
       });
     }
-  };
 
-  // Website navigation initialization
-  const aiLink = document.querySelector(
-    'a[href="#ai-builder"]'
-  );
+    // CUSTOMER ORDER STATUS
+    if (action === "check_status") {
+      const token = String(body.access_token || "");
+      if (token.length < 40)
+        return reply({ error: "Invalid order token" }, 400);
 
-  if(aiLink){
-    aiLink.addEventListener("click",function(){
-      console.log("AI Builder opened.");
-    });
+      const { data: order, error } = await db
+        .from("orders")
+        .select("id, plan, amount, status, access_expires_at, build_used")
+        .eq("access_token", token)
+        .maybeSingle();
+
+      if (error || !order)
+        return reply({ error: "Order not found" }, 404);
+
+      return reply({ success: true, order });
+    }
+
+    // ADMIN: PENDING ORDERS
+    if (action === "list_pending") {
+      await requireAdmin();
+
+      const { data, error } = await db
+        .from("orders")
+        .select("id, plan, amount, utr, status, created_at, mobile, customer_name, category, business_name, website_idea, language, screenshot_path")
+        .eq("status", "pending")
+        .order("created_at", { ascending: true });
+
+      if (error)
+        return reply({
+          error: "Could not load pending orders",
+          details: error.message,
+        }, 500);
+
+      const orders = await Promise.all(
+        (data || []).map(async (o) => {
+          const { data: signed } = await db.storage
+            .from("payment-proofs")
+            .createSignedUrl(o.screenshot_path, 3600);
+
+          return { ...o, screenshot_url: signed?.signedUrl || null };
+        }),
+      );
+
+      return reply({ success: true, orders });
+    }
+
+    // ADMIN: APPROVE OR REJECT
+    if (action === "approve" || action === "reject") {
+      await requireAdmin();
+
+      const id = Number(body.order_id);
+      if (!Number.isSafeInteger(id) || id < 1)
+        return reply({ error: "Invalid order ID" }, 400);
+
+      const { data: current, error: readError } = await db
+        .from("orders")
+        .select("id, plan, status, mobile, customer_name, language")
+        .eq("id", id)
+        .maybeSingle();
+
+      if (readError || !current)
+        return reply({ error: "Order not found" }, 404);
+
+      if (current.status !== "pending")
+        return reply({ error: "This order has already been reviewed" }, 409);
+
+      const approved = action === "approve";
+      const days = plans[current.plan]?.days;
+
+      if (approved && !days)
+        return reply({ error: "Invalid plan" }, 400);
+
+      const update: Record<string, unknown> = {
+        status: approved ? "approved" : "rejected",
+      };
+
+      if (approved) {
+        update.access_expires_at =
+          new Date(Date.now() + days! * 86400000).toISOString();
+      }
+
+      const { data: updated, error: updateError } = await db
+        .from("orders")
+        .update(update)
+        .eq("id", id)
+        .eq("status", "pending")
+        .select("id, plan, amount, status, access_expires_at")
+        .maybeSingle();
+
+      if (updateError || !updated)
+        return reply({
+          error: "Order state changed or update failed",
+          details: updateError?.message,
+        }, 409);
+
+      return reply({
+        success: true,
+        order: updated,
+        message: approved
+          ? "Payment approved. One website build is now enabled."
+          : "Payment rejected.",
+      });
+    }
+
+    // OWNER: FREE BUILDER
+    if (action === "owner_generate_website") {
+      await requireAdmin();
+
+      const details =
+        body.details && typeof body.details === "object"
+          ? body.details
+          : {};
+
+      const businessName = String(details.business_name || "").trim();
+      const category = String(details.category || "").trim();
+      const websiteIdea = String(details.website_idea || "").trim();
+      const language = ["gu", "hi", "en"].includes(details.language)
+        ? details.language
+        : "gu";
+
+      if (!businessName || !category || !websiteIdea)
+        return reply({ error: "Please fill website name, category and idea" }, 400);
+
+      const detailsText = JSON.stringify({
+        business_name: businessName,
+        category,
+        website_idea: websiteIdea,
+        language,
+      });
+
+      if (detailsText.length > 12000)
+        return reply({ error: "Website details are too long" }, 400);
+
+      const geminiKey = Deno.env.get("GEMINI_API_KEY");
+      const model = Deno.env.get("GEMINI_MODEL") || "gemini-2.5-flash";
+
+      if (!geminiKey)
+        return reply({ error: "Gemini API key is not configured" }, 500);
+
+      const prompt =
+        `You are a professional web designer. Return ONLY one complete, polished, responsive HTML5 document with embedded CSS and JavaScript. Create a real multi-section website based on the owner's exact business/category and description. Make navigation and buttons functional, mobile friendly, accessible, and visually distinctive. Use the requested language (${language}). Do not invent contact information, prices, addresses, testimonials, or facts. If data is missing, omit it or use clearly editable placeholders. Customer brief: ${detailsText}`;
+
+      const aiResponse = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": geminiKey,
+          },
+          body: JSON.stringify({
+            contents: [{ role: "user", parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.65, maxOutputTokens: 8192 },
+          }),
+        },
+      );
+
+      const aiData = await aiResponse.json();
+
+      if (!aiResponse.ok)
+        return reply({
+          error: "AI generation failed",
+          details: aiData.error?.message || `Gemini returned ${aiResponse.status}`,
+        }, 502);
+
+      let html = (aiData.candidates?.[0]?.content?.parts || [])
+        .map((part: { text?: string }) => part.text || "")
+        .join("")
+        .replace(/^```(?:html)?\s*/i, "")
+        .replace(/\s*```$/, "")
+        .trim();
+
+      if (html.length < 100)
+        return reply({ error: "AI returned an incomplete website. Please try again." }, 502);
+
+      if (!/<html[\s>]/i.test(html)) {
+        html = `<!doctype html><html lang="${language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>${html}</body></html>`;
+      }
+
+      return reply({
+        success: true,
+        html,
+        owner: true,
+        unlimited: true,
+        message: "Owner website generated",
+      });
+    }
+
+    // CUSTOMER: ONE WEBSITE PER APPROVED ORDER
+    if (action === "generate_website") {
+      const token = String(body.access_token || "");
+
+      if (token.length < 40)
+        return reply({ error: "Approved order token is required" }, 401);
+
+      const { data: order, error: orderError } = await db
+        .from("orders")
+        .select("id, status, access_expires_at, build_used, category, business_name, website_idea, language")
+        .eq("access_token", token)
+        .maybeSingle();
+
+      if (orderError || !order)
+        return reply({ error: "Order not found" }, 404);
+
+      if (order.status !== "approved")
+        return reply({ error: "Payment is not approved yet" }, 403);
+
+      if (
+        order.access_expires_at &&
+        new Date(order.access_expires_at).getTime() < Date.now()
+      ) {
+        return reply({ error: "Your plan access has expired" }, 403);
+      }
+
+      if (order.build_used)
+        return reply({
+          error: "This approved order has already been used to create one website. Submit a new payment for another website.",
+        }, 409);
+
+      const { data: locked, error: lockError } = await db
+        .from("orders")
+        .update({ build_used: true })
+        .eq("id", order.id)
+        .eq("status", "approved")
+        .eq("build_used", false)
+        .select("id")
+        .maybeSingle();
+
+      if (lockError || !locked)
+        return reply({ error: "This order is already being used or has been used" }, 409);
+
+      const geminiKey = Deno.env.get("GEMINI_API_KEY");
+      const model = Deno.env.get("GEMINI_MODEL") || "gemini-2.5-flash";
+
+      if (!geminiKey) {
+        await db.from("orders").update({ build_used: false }).eq("id", order.id);
+        return reply({ error: "Gemini API key is not configured" }, 500);
+      }
+
+      const details =
+        body.details && typeof body.details === "object"
+          ? body.details
+          : {};
+
+      const detailsText = JSON.stringify({
+        category: order.category,
+        business_name: order.business_name,
+        website_idea: order.website_idea,
+        language: order.language,
+        ...details,
+      });
+
+      if (detailsText.length > 12000) {
+        await db.from("orders").update({ build_used: false }).eq("id", order.id);
+        return reply({ error: "Website details are too long" }, 400);
+      }
+
+      const prompt =
+        `You are a professional web designer. Return ONLY one complete, polished, responsive HTML5 document with embedded CSS and JavaScript. Create a real multi-section website based on the customer's exact business/category and description. Make navigation and buttons functional, mobile friendly, accessible, and visually distinctive. Use the requested language (${order.language}). Do not invent contact information, prices, addresses, testimonials, or facts. If data is missing, omit it or use clearly editable placeholders. Customer brief: ${detailsText}`;
+
+      let aiResponse: Response;
+
+      try {
+        aiResponse = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": geminiKey,
+            },
+            body: JSON.stringify({
+              contents: [{ role: "user", parts: [{ text: prompt }] }],
+              generationConfig: { temperature: 0.65, maxOutputTokens: 8192 },
+            }),
+          },
+        );
+      } catch (e) {
+        await db.from("orders").update({ build_used: false }).eq("id", order.id);
+        throw e;
+      }
+
+      const aiData = await aiResponse.json();
+
+      if (!aiResponse.ok) {
+        await db.from("orders").update({ build_used: false }).eq("id", order.id);
+        return reply({
+          error: "AI generation failed",
+          details: aiData.error?.message || `Gemini returned ${aiResponse.status}`,
+        }, 502);
+      }
+
+      let html = (aiData.candidates?.[0]?.content?.parts || [])
+        .map((p: { text?: string }) => p.text || "")
+        .join("")
+        .replace(/^```(?:html)?\s*/i, "")
+        .replace(/\s*```$/, "")
+        .trim();
+
+      if (html.length < 100) {
+        await db.from("orders").update({ build_used: false }).eq("id", order.id);
+        return reply({ error: "AI returned an incomplete website. Please try again." }, 502);
+      }
+
+      if (!/<html[\s>]/i.test(html)) {
+        html = `<!doctype html><html lang="${order.language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>${html}</body></html>`;
+      }
+
+      return reply({ success: true, html, message: "Website generated" });
+    }
+
+    return reply({ error: "Unknown action" }, 400);
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Unknown error";
+
+    const status =
+      message === "ADMIN_LOGIN_REQUIRED" ? 401 :
+      message === "ADMIN_ACCESS_DENIED" ? 403 : 500;
+
+    return reply({
+      error:
+        message === "ADMIN_LOGIN_REQUIRED" ? "Admin login required" :
+        message === "ADMIN_ACCESS_DENIED" ? "Admin access denied" :
+        "Server error",
+      details: status === 500 ? message : undefined,
+    }, status);
   }
-
-})();
-</script>
-
-<!-- FINAL DOCUMENT CLOSING -->
-</body>
-</html>
-
+});
